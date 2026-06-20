@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thiệp Cưới — Groom & Bride</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       COVER — Dark overlay with floating 囍 + centered card
+       ============================================================ -->
+  <div class="cover" id="cover">
+    <!-- Floating 囍 particles (JS-populated) -->
+    <div class="cover__particles" id="coverParticles" aria-hidden="true"></div>
+
+    <!-- Card -->
+    <div class="cover-card">
+      <!-- Gold glow burst on open -->
+      <div class="cover-card__glow" aria-hidden="true"></div>
+
+      <!-- Wax seal -->
+      <div class="cover-card__seal" aria-hidden="true">
+        <div class="cover-card__seal-icon">囍</div>
+      </div>
+
+      <!-- Dragon & Phoenix framing -->
+      <img src="images/rong.webp" alt="" class="cover-card__dragon" aria-hidden="true">
+      <img src="images/phuong.webp" alt="" class="cover-card__phoenix" aria-hidden="true">
+
+      <!-- Card content -->
+      <div class="cover-card__body">
+        <!-- Names -->
+        <h1 class="cover-card__names">
+          <span class="cover-card__groom">Cop</span>
+          <span class="cover-card__amp">&amp;</span>
+          <span class="cover-card__bride">Tet</span>
+        </h1>
+
+        <!-- Divider -->
+        <div class="cover-card__divider">
+          <span class="divider-grad divider-grad--left"></span>
+          <span class="divider-fleuron">❦</span>
+          <span class="divider-grad divider-grad--right"></span>
+        </div>
+
+        <!-- Date -->
+        <p class="cover-card__date">14 tháng 6, 2026</p>
+
+        <!-- Invitation text -->
+        <p class="cover-card__invite-text">Thân Mời</p>
+
+        <!-- Open button -->
+        <button class="cover-card__btn" id="openBtn">
+          <span>Mở thiệp</span>
+          <span class="cover-card__btn-shine" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       INNER INVITATION — Shown after opening
+       ============================================================ -->
+  <div class="inner" id="inner">
+
+    <!-- Hero photo -->
+    <section class="inner-section inner-section--hero">
+      <div class="hero-photo" id="heroPhoto">
+        <img src="https://placehold.co/800x1000/5a0000/ffeed2?text=Hero+Photo" alt="Ảnh cưới" loading="eager">
+        <div class="hero-photo__overlay"></div>
+        <div class="hero-photo__text">
+          <p class="hero-photo__date">14 . 06 . 2026</p>
+          <h2 class="hero-photo__names">Groom <span>&amp;</span> Bride</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="inner-section">
+      <h3 class="inner-section__title">Cùng đếm ngược</h3>
+      <div class="countdown" id="countdown">
+        <div class="countdown__item">
+          <span class="countdown__num" id="days">00</span>
+          <span class="countdown__label">Ngày</span>
+        </div>
+        <div class="countdown__item">
+          <span class="countdown__num" id="hours">00</span>
+          <span class="countdown__label">Giờ</span>
+        </div>
+        <div class="countdown__item">
+          <span class="countdown__num" id="minutes">00</span>
+          <span class="countdown__label">Phút</span>
+        </div>
+        <div class="countdown__item">
+          <span class="countdown__num" id="seconds">00</span>
+          <span class="countdown__label">Giây</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         THÔNG TIN LỄ CƯỚI
+         ============================================================ -->
+    <section class="inner-section inner-section--ceremony">
+      <!-- Calendar-style date display -->
+      <div class="cal-date">
+        <div class="cal-date__top">
+          <span class="cal-date__dow">CHỦ NHẬT</span>
+        </div>
+        <div class="cal-date__body">
+          <span class="cal-date__day">14</span>
+          <span class="cal-date__month">06</span>
+        </div>
+        <div class="cal-date__year">2026</div>
+      </div>
+
+      <!-- "Lễ Thành Hôn được cử hành tại" -->
+      <p class="ceremony-label">LỄ THÀNH HÔN ĐƯỢC CỬ HÀNH TẠI</p>
+      <h3 class="ceremony-venue">TRUNG TÂM TIỆC CƯỚI ABC</h3>
+      <p class="ceremony-time">17:00 — Chủ Nhật, 14 . 06 . 2026</p>
+      <p class="ceremony-address">123 Đường XYZ, Quận 1<br>TP. Hồ Chí Minh</p>
+
+      <!-- Parents -->
+      <div class="parents">
+        <div class="parents__side">
+          <p class="parents__label">Nhà Trai</p>
+          <p class="parents__parent">Ông Groom Father</p>
+          <p class="parents__parent">Bà Groom Mother</p>
+        </div>
+        <div class="parents__divider">
+          <span class="parents__icon">囍</span>
+        </div>
+        <div class="parents__side">
+          <p class="parents__label">Nhà Gái</p>
+          <p class="parents__parent">Ông Bride Father</p>
+          <p class="parents__parent">Bà Bride Mother</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section class="inner-section inner-section--map">
+      <h3 class="inner-section__title">Bản đồ</h3>
+      <div class="map-card">
+        <iframe
+          src="about:blank"
+          data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.5!2d106.7!3d10.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDQ4JzAwLjAiTiAxMDbCsDQyJzAwLjAiRQ!5e0!3m2!1svi!2s!4v1234567890"
+          width="100%" height="250" style="border:0; border-radius:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="inner-section">
+      <h3 class="inner-section__title">Chương trình</h3>
+      <div class="timeline" id="timeline">
+        <div class="timeline__item">
+          <span class="timeline__time">17:30</span>
+          <span class="timeline__track"><span class="timeline__dot"></span></span>
+          <span class="timeline__label">Don khach</span>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__time">18:30</span>
+          <span class="timeline__track"><span class="timeline__dot"></span></span>
+          <span class="timeline__label">Khai tiec</span>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__time">18:45</span>
+          <span class="timeline__track"><span class="timeline__dot"></span></span>
+          <span class="timeline__label">Rot ruou, cat banh</span>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__time">19:00</span>
+          <span class="timeline__track"><span class="timeline__dot"></span></span>
+          <span class="timeline__label">Phuc vu mon chinh</span>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__time">21:00</span>
+          <span class="timeline__track"><span class="timeline__dot"></span></span>
+          <span class="timeline__label">Ket thuc tiec</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="inner-section">
+      <h3 class="inner-section__title">Album Ảnh Cưới</h3>
+      <div class="gallery" id="gallery">
+        <div class="gallery__track" id="galleryTrack">
+          <div class="gallery__slide">
+            <img src="https://placehold.co/600x400/660000/ffeed2?text=Photo+1" alt="Ảnh cưới 1" loading="lazy">
+          </div>
+          <div class="gallery__slide">
+            <img src="https://placehold.co/600x400/660000/ffeed2?text=Photo+2" alt="Ảnh cưới 2" loading="lazy">
+          </div>
+          <div class="gallery__slide">
+            <img src="https://placehold.co/600x400/660000/ffeed2?text=Photo+3" alt="Ảnh cưới 3" loading="lazy">
+          </div>
+          <div class="gallery__slide">
+            <img src="https://placehold.co/600x400/660000/ffeed2?text=Photo+4" alt="Ảnh cưới 4" loading="lazy">
+          </div>
+          <div class="gallery__slide">
+            <img src="https://placehold.co/600x400/660000/ffeed2?text=Photo+5" alt="Ảnh cưới 5" loading="lazy">
+          </div>
+        </div>
+        <div class="gallery__controls">
+          <button class="gallery__btn" id="galleryPrev">&#10094;</button>
+          <div class="gallery__dots" id="galleryDots"></div>
+          <button class="gallery__btn" id="galleryNext">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guestbook / Wishes -->
+    <section class="inner-section" id="guestbookSection">
+      <h3 class="inner-section__title">Sổ lưu bút</h3>
+      <div class="guestbook">
+        <div class="wishes__list" id="wishesList">
+          <div class="wishes__loading" id="wishesLoading">Đang tải lời chúc...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Send Wish Form -->
+    <section class="inner-section">
+      <h3 class="inner-section__title">Gửi lời chúc</h3>
+      <form class="wish-form" id="wishForm">
+        <input type="text" id="guestName" class="wish-form__input" placeholder="Tên của bạn..." required>
+        <textarea id="guestWish" class="wish-form__textarea" rows="3" placeholder="Lời chúc đến cô dâu & chú rể..." required></textarea>
+        <button type="submit" class="wish-form__btn" id="wishSubmit">
+          <span>GỬI LỜI CHÚC</span>
+        </button>
+        <p class="wish-form__success" id="wishSuccess">
+          ✅ Cảm ơn bạn! Lời chúc đã được lưu.
+        </p>
+      </form>
+    </section>
+
+    <!-- Phong Bì Mừng Cưới — Red Envelope + Modal -->
+    <section class="inner-section">
+      <h3 class="inner-section__title">Phong Bì Mừng Cưới</h3>
+
+      <!-- Red envelope (click to open modal) -->
+      <div class="red-envelope" id="redEnvelope">
+        <div class="red-envelope__inner">
+          <!-- Gold border frame -->
+          <div class="red-envelope__frame">
+            <div class="red-envelope__corner red-envelope__corner--tl"></div>
+            <div class="red-envelope__corner red-envelope__corner--tr"></div>
+            <div class="red-envelope__corner red-envelope__corner--bl"></div>
+            <div class="red-envelope__corner red-envelope__corner--br"></div>
+
+            <!-- Content -->
+            <span class="red-envelope__hy">囍</span>
+            <span class="red-envelope__label">MỪNG CƯỚI</span>
+          </div>
+        </div>
+        <!-- Gold flap at top -->
+        <div class="red-envelope__top"></div>
+      </div>
+
+      <p class="envelope__hint">Cham vao phong bi de mo</p>
+    </section>
+
+    <!-- Thank you -->
+    <section class="inner-section inner-section--thanks">
+      <div class="thanks-decor" aria-hidden="true">囍</div>
+      <p class="thanks-text">Gia đình xin chân thành cảm ơn<br>quý khách đã đến chung vui.</p>
+      <p class="thanks-names">Groom &amp; Bride</p>
+      <p class="thanks-date">14 . 06 . 2026</p>
+    </section>
+
+  </div><!-- / .inner -->
+
+  <!-- ============================================================
+       MODAL — QR + Bank Info (outside .inner to avoid transform bug)
+       ============================================================ -->
+  <div class="modal-overlay" id="qrModal">
+    <div class="modal">
+      <button class="modal__close" id="qrModalClose">&times;</button>
+
+      <div class="modal__header">
+        <span class="modal__hy">囍</span>
+        <h3 class="modal__title">Phong Bi Mung Cuoi</h3>
+      </div>
+
+      <div class="modal__tabs">
+        <button class="modal__tab modal__tab--active" data-tab="groom">Nha Trai</button>
+        <button class="modal__tab" data-tab="bride">Nha Gai</button>
+      </div>
+
+      <div class="modal__body" id="modalGroom">
+        <div class="modal__qr-wrap">
+          <img src="https://placehold.co/280x280/fff/800000?text=QR+Nha+Trai" alt="QR Nha Trai" class="modal__qr">
+        </div>
+        <div class="modal__info">
+          <p><strong>Chu Re:</strong> Groom Name</p>
+          <p><strong>Ngan hang:</strong> BIDV</p>
+          <p><strong>So tai khoan:</strong> xxxxxxxxxxx</p>
+          <p><strong>Chu tai khoan:</strong> Groom Name</p>
+        </div>
+        <button class="modal__save-qr" data-qr-save>Luu QR</button>
+      </div>
+
+      <div class="modal__body modal__body--hidden" id="modalBride">
+        <div class="modal__qr-wrap">
+          <img src="https://placehold.co/280x280/fff/800000?text=QR+Nha+Gai" alt="QR Nha Gai" class="modal__qr">
+        </div>
+        <div class="modal__info">
+          <p><strong>Co Dau:</strong> Bride Name</p>
+          <p><strong>Ngan hang:</strong> BIDV</p>
+          <p><strong>So tai khoan:</strong> xxxxxxxxxxx</p>
+          <p><strong>Chu tai khoan:</strong> Bride Name</p>
+        </div>
+        <button class="modal__save-qr" data-qr-save>Luu QR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating music toggle -->
+  <button class="music-btn" id="musicToggle" aria-label="Bật/tắt nhạc">🎵</button>
+
+  <!-- Background music -->
+  <audio id="bgm" loop preload="none"></audio>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
